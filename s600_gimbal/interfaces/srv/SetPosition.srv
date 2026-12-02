@@ -1,0 +1,9 @@
+# Normalized positions in [-1, 1]; +1 is the saved positive endpoint.
+float64 pan
+float64 tilt
+---
+# True only after measuring both axes at the requested position.
+bool success
+string message
+# Final measured pulse by hardware ID 0, 1. Valid only on success.
+int32[2] pulses

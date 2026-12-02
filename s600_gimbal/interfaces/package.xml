@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>s600_gimbal_interfaces</name>
+  <version>0.1.0</version>
+  <description>Two-axis S600 gimbal position and feedback services.</description>
+  <maintainer email="SENSIA814@users.noreply.github.com">SENSIA814</maintainer>
+  <license>Proprietary</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <build_depend>rosidl_cmake</build_depend>
+  <build_depend>rosidl_generator_c</build_depend>
+  <build_depend>rosidl_generator_cpp</build_depend>
+  <build_depend>rosidl_typesupport_fastrtps_cpp</build_depend>
+  <build_depend>rosidl_typesupport_introspection_cpp</build_depend>
+  <build_depend>rosidl_generator_py</build_depend>
+  <build_depend>rosidl_typesupport_fastrtps_c</build_depend>
+  <build_depend>rosidl_typesupport_introspection_c</build_depend>
+  <exec_depend>rosidl_default_runtime</exec_depend>
+  <member_of_group>rosidl_interface_packages</member_of_group>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

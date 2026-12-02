@@ -1,0 +1,15 @@
+name: Gimbal tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  simulator-and-protocol:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install desktop test dependencies
+        run: sudo apt-get update && sudo apt-get install -y python3-pyqt5 fonts-noto-cjk
+      - name: Run headless GUI, virtual serial, and transport tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: /usr/bin/python3 -m unittest discover -s tests -p 'test_s600_gimbal*.py' -v

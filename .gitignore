@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+build/
+install/
+log/
+diagnostics/
+*.jsonl
+*.stacks.log
+calibration.json
+simulation_calibration.json
+.env
+.env.*
+!.env.example
+.DS_Store

@@ -1,0 +1,10 @@
+---
+bool success
+string message
+# Indexed by hardware ID 0, 1. Valid only on success.
+int32[2] pulses
+bool calibrated
+# Valid when calibrated. Marks are negative endpoint, zero, positive endpoint.
+int32 pan_channel
+float64[3] pan_marks
+float64[3] tilt_marks

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SENSIA HEAD 1 双轴云台控制工程。PC 通过 SSH 控制 S600，支持手动标定、位置回读、回零，以及 S600 本机 ROS 2 和 Python 调用。">
+  <meta name="theme-color" content="#132b35">
+  <title>SENSIA HEAD 1 · S600 双轴云台控制</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header wrap">
+    <a class="brand" href="#" aria-label="SENSIA HEAD 1 首页"><span class="brand-icon" aria-hidden="true">＋</span> SENSIA <span>HEAD 1</span></a>
+    <nav aria-label="主导航">
+      <a href="#control">上位机</a><a href="#coordinates">位置坐标</a><a href="#start">开始使用</a>
+      <a class="github-link" href="https://github.com/SENSIA814/Sensia_Robotics_head1">GitHub</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">S600 · PAN / TILT CONTROL</p>
+        <h1 id="hero-title">两轴位置，<br>一套清晰的控制。</h1>
+        <p class="hero-intro">在 PC 上拖动滑块、确认端点与零位。<br class="wide-only">在 S600 上通过 ROS 2 或 Python 调用同一套标定。</p>
+        <div class="actions"><a class="button primary" href="#start">从模拟模式开始</a><a class="button secondary" href="https://github.com/SENSIA814/Sensia_Robotics_head1/blob/main/docs/api.md">查看调用接口</a></div>
+        <p class="hero-note">PC 通过 SSH 连接 · S600 通过 USB 控制舵机</p>
+      </div>
+      <div class="axis-board" aria-label="双轴归一化坐标示意，零位由操作者手动确认">
+        <div class="board-top"><span>POSITION REFERENCE</span><span>2 AXES</span></div>
+        <svg viewBox="0 0 480 350" role="img" aria-labelledby="axis-title axis-desc">
+          <title id="axis-title">水平与俯仰两轴坐标</title><desc id="axis-desc">水平轴和俯仰轴围绕手动零位建立坐标，示意不代表机械角度。</desc>
+          <circle cx="240" cy="173" r="114" fill="none" stroke="#38545f" stroke-width="1.5"/>
+          <circle cx="240" cy="173" r="75" fill="none" stroke="#38545f" stroke-width="1.5"/>
+          <path d="M46 173H434M240 25V321" stroke="#587680" stroke-width="1.5" stroke-dasharray="5 7"/>
+          <path d="M103 173H377M240 70V276" stroke="#72d3cf" stroke-width="2.5"/>
+          <path d="M103 165V181M377 165V181M232 70H248M232 276H248" stroke="#72d3cf" stroke-width="2.5"/>
+          <circle cx="240" cy="173" r="11" fill="#72d3cf"/><circle cx="240" cy="173" r="22" fill="none" stroke="#72d3cf" stroke-width="1.5"/>
+          <g fill="#f6fbfc" font-family="system-ui, sans-serif" font-size="20"><text x="112" y="205">−1</text><text x="355" y="205">+1</text><text x="261" y="81">+1</text><text x="261" y="282">−1</text><text x="267" y="156">0</text></g>
+          <g fill="#a9c1c6" font-family="system-ui, sans-serif" font-size="17"><text x="367" y="150">PAN</text><text x="180" y="51">TILT</text></g>
+        </svg>
+        <div class="board-bottom"><span>手动零位</span><strong>ZERO IS YOUR REFERENCE.</strong></div>
+      </div>
+    </section>
+    <div class="protocol-strip"><div class="wrap"><span>手动确认零位</span><span>舵机位置回读</span><span>ROS 2 Jazzy</span><span>Python 本机接口</span></div></div>
+    <section class="section wrap" id="control" aria-labelledby="control-title">
+      <div class="section-heading"><div><p class="eyebrow">DESKTOP CONTROL</p><h2 id="control-title">看得到位置，<br>记得住零点。</h2></div><p>每轴提供滑块、输入框和微调按钮。到达合适位置后，分别记录最小值、最大值与手动零位。双轴回零使用已经保存的标定。</p></div>
+      <figure class="screen-figure"><div class="screen-label"><span>Qt 上位机</span><span>本地模拟模式 · 实际界面截图</span></div><img src="../../assets/readme/control-panel.png" alt="双轴云台 Qt 上位机的本地模拟模式，包含水平和俯仰位置反馈、滑块、端点记录及回到零点按钮" width="1080" height="972" loading="lazy"><figcaption>默认运行模拟模式。实机操作需显式选择 SSH 模式，并完成现场标定。</figcaption></figure>
+      <div class="operation-grid">
+        <article><h3>手动定义行程</h3><p>端点与零位逐项确认。零位无需取两端平均，两侧可以保留不同的活动空间。</p></article>
+        <article><h3>回读之后确认</h3><p>动作后读取实际脉宽；到位等待结束仍有偏差时，显示实测位置和提示，保留继续操作的入口。</p></article>
+        <article><h3>留住问题现场</h3><p>PC 与 S600 记录请求编号、耗时与异常。“标记卡顿”把发生问题的操作留在日志里。</p></article>
+      </div>
+    </section>
+    <section class="coordinate-section" id="coordinates" aria-labelledby="coordinate-title"><div class="wrap coordinate-layout">
+      <div><p class="eyebrow">ONE CALIBRATION · TWO AXES</p><h2 id="coordinate-title">用行程比例，<br>表达目标位置。</h2><p>接口采用 <code>[-1, 1]</code> 归一化坐标。<code>0</code> 是手动零位，正负两侧分别按已标定行程插值。</p><p class="muted">拖动右侧滑块查看调用参数。此演示只在浏览器中计算，不连接云台；数值不代表角度。</p><a class="text-link" href="https://github.com/SENSIA814/Sensia_Robotics_head1/blob/main/docs/calibration.md">阅读手动标定步骤</a></div>
+      <div class="demo-panel">
+        <div class="demo-header"><h3>归一化位置演示</h3><span class="demo-tag">浏览器本地模拟</span></div>
+        <div class="demo-axis"><label for="pan">水平轴 <span>PAN</span></label><output for="pan" id="pan-value">+0.25</output><input id="pan" type="range" min="-1" max="1" step="0.01" value="0.25" aria-describedby="coordinate-help"><div class="range-labels"><span>−1 · 第一端点</span><span>0 · 零位</span><span>+1 · 第二端点</span></div></div>
+        <div class="demo-axis"><label for="tilt">俯仰轴 <span>TILT</span></label><output for="tilt" id="tilt-value">−0.10</output><input id="tilt" type="range" min="-1" max="1" step="0.01" value="-0.1" aria-describedby="coordinate-help"><div class="range-labels"><span>−1 · 第一端点</span><span>0 · 零位</span><span>+1 · 第二端点</span></div></div>
+        <p id="coordinate-help" class="sr-only">两侧端点取决于现场标定，零点为手动确认的位置。</p>
+        <div class="example-code"><span>Python · 参数示意</span><code id="move-example">gimbal.move(pan=0.25, tilt=-0.10)</code></div>
+        <button class="button demo-reset" id="reset-zero" type="button">将演示值归零</button><p id="demo-status" class="sr-only" aria-live="polite"></p>
+        <noscript><p>启用 JavaScript 可拖动演示滑块。实机调用方法见接口文档。</p></noscript>
+      </div>
+    </div></section>
+    <section class="section wrap" aria-labelledby="architecture-title">
+      <div class="section-heading"><div><p class="eyebrow">ON-DEVICE INTERFACES</p><h2 id="architecture-title">调试在 PC，<br>接口留在 S600。</h2></div><p>上位机通过 SSH 开启标定会话；S600 本机程序通过 ROS 2 服务读取状态、定位和回零。两种入口共享标定文件，串口由独占锁协调使用。</p></div>
+      <img class="architecture-image" src="../../assets/readme/architecture.svg" alt="PC 上位机通过 SSH 访问 S600，S600 的标定会话和 ROS 2 服务通过独占锁使用 USB 串口，控制双轴舵机并读取位置" width="1200" height="420" loading="lazy">
+      <div class="api-preview"><div><h3>在 S600 本机调用</h3><p>加载板端 ROS 2 环境后，Python 客户端可直接调用服务。返回的脉宽按硬件 ID 000、001 排列。</p><a class="text-link" href="https://github.com/SENSIA814/Sensia_Robotics_head1/blob/main/docs/api.md">查看 ROS 2 与 Python 参考</a></div><pre><code>from s600_gimbal.client import GimbalClient
+
+with GimbalClient() as gimbal:
+    print(gimbal.state())
+    # 以下调用会驱动舵机
+    # gimbal.home()
+    # gimbal.move(pan=0.25, tilt=-0.10)</code></pre></div>
+      <p class="inline-note">调用板端控制服务前，请关闭实机标定窗口以释放串口。</p>
+    </section>
+    <section class="start-section" id="start" aria-labelledby="start-title"><div class="wrap">
+      <p class="eyebrow">START WITH SIMULATION</p><h2 id="start-title">先打开界面，<br>再接入你的云台。</h2><p class="start-intro">Linux PC 安装 PyQt5 后即可启动本地模拟。模拟模式无需 ROS 2，也无需连接 S600。</p>
+      <div class="command-box"><div><span>Linux PC · 终端</span><button id="copy-start" type="button">复制命令</button></div><pre><code id="start-command">git clone https://github.com/SENSIA814/Sensia_Robotics_head1.git
+cd Sensia_Robotics_head1
+sudo apt install python3-pyqt5
+./启动云台上位机.sh</code></pre><p id="copy-status" role="status" aria-live="polite"></p></div>
+      <div class="doc-links"><a href="https://github.com/SENSIA814/Sensia_Robotics_head1/blob/main/docs/quickstart.md"><strong>快速开始</strong><span>运行第一次模拟</span></a><a href="https://github.com/SENSIA814/Sensia_Robotics_head1/blob/main/docs/deployment.md"><strong>部署到 S600</strong><span>环境、服务与启动回零</span></a><a href="https://github.com/SENSIA814/Sensia_Robotics_head1/blob/main/docs/troubleshooting.md"><strong>定位运行问题</strong><span>通信、到位判断与日志</span></a></div>
+    </div></section>
+  </main>
+  <footer class="site-footer wrap"><p><strong>SENSIA HEAD 1</strong><span>S600 双轴云台控制工程</span></p><a href="https://github.com/SENSIA814/Sensia_Robotics_head1">源码与工程文档</a></footer>
+</body>
+</html>

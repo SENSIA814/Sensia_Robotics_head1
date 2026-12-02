@@ -1,0 +1,10 @@
+[Unit]
+Description=S600 pan and tilt ROS 2 services
+
+[Service]
+ExecStart=/bin/bash %h/s600_gimbal/run.sh serve
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">SENSIA HEAD 1 · S600 双轴云台控制</title>
+  <desc id="desc">PC 通过 SSH 控制 S600 的双轴 USB 舵机云台，支持手动端点与零位标定、回零，以及 ROS 2 和 Python 接口。右侧为双轴与零位的概念示意。</desc>
+  <rect width="1200" height="420" rx="20" fill="#132b35"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Noto Sans CJK SC, sans-serif">
+    <g id="identity">
+      <text x="54" y="65" font-size="22" letter-spacing="3" fill="#94b7bd">SENSIA ROBOTICS</text>
+      <text x="50" y="159" font-size="84" font-weight="700" letter-spacing="-3" fill="#f6fbfc">HEAD 1</text>
+      <text x="54" y="216" font-size="32" font-weight="600" fill="#f6fbfc">S600 双轴云台控制</text>
+      <text x="54" y="263" font-size="23" fill="#a9c1c6">手动标定 · 实测反馈 · 回到零位</text>
+    </g>
+    <g id="data-path" font-size="22" fill="#dbe9eb">
+      <path d="M54 307H654" stroke="#38545f" stroke-width="1"/>
+      <text x="54" y="357">PC</text><text x="154" y="357" fill="#72d3cf">SSH</text>
+      <text x="268" y="357">S600</text><text x="405" y="357" fill="#72d3cf">USB</text>
+      <text x="520" y="357">双轴舵机</text>
+      <path d="M98 349H133M211 349H247M339 349H385M463 349H500" stroke="#718f98" stroke-width="2"/>
+    </g>
+    <g id="axis-specimen">
+      <path d="M836 111V295M744 203H1072" stroke="#375662" stroke-width="2" stroke-dasharray="6 8"/>
+      <circle cx="918" cy="203" r="115" fill="none" stroke="#385b65" stroke-width="2"/>
+      <path d="M817 250A115 115 0 0 1 1027 170" fill="none" stroke="#72d3cf" stroke-width="5" stroke-linecap="round"/>
+      <path d="M807 291H1043M826 291V130H851M1018 291V130H993" fill="none" stroke="#f6fbfc" stroke-width="7" stroke-linejoin="round"/>
+      <rect x="851" y="136" width="142" height="112" rx="18" fill="#24424d" stroke="#dbe9eb" stroke-width="3"/>
+      <circle cx="922" cy="192" r="30" fill="#132b35" stroke="#72d3cf" stroke-width="3"/>
+      <circle cx="922" cy="192" r="8" fill="#72d3cf"/>
+      <path d="M922 248V281M900 320H944M922 291V320" stroke="#dbe9eb" stroke-width="6"/>
+      <path d="M1060 130C1091 157 1091 227 1060 255" fill="none" stroke="#72d3cf" stroke-width="4" stroke-linecap="round"/>
+      <text x="834" y="65" font-size="21" fill="#a9c1c6">PAN / TILT</text>
+      <text x="850" y="367" font-size="22" fill="#72d3cf">手动确认零位</text>
+    </g>
+  </g>
+</svg>
