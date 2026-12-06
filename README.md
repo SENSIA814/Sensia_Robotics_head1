@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/readme/hero.svg" width="100%" alt="Sensia Robotics Head 1：在 PC 上标定双轴云台，在 S600 上通过 ROS 2 和 Python 控制">
+  <img src="assets/readme/hero.png" width="100%" alt="Sensia Robotics Head 1：在 PC 上标定双轴云台，在 S600 上通过 ROS 2 和 Python 控制">
 </p>
 
 # Sensia Robotics Head 1
